@@ -1,0 +1,155 @@
+#!/bin/bash
+set -euo pipefail
+
+K8S_VERSION=${k8s_version}
+# cloud-init runs user data without HOME, which kubectl needs to find its config
+export HOME=/root
+export DEBIAN_FRONTEND=noninteractive
+
+hostnamectl set-hostname monitor
+echo 'DPkg::Lock::Timeout "300";' > /etc/apt/apt.conf.d/90lock-timeout
+systemctl disable --now unattended-upgrades.service apt-daily.timer apt-daily-upgrade.timer
+# apt-get update ignores the lock timeout, so a running apt-daily has to be stopped
+systemctl stop apt-daily.service
+
+K8S_REPO=https://pkgs.k8s.io/core:/stable:/v$${K8S_VERSION%.*}/deb
+curl -fsSL --retry 5 "$K8S_REPO/Release.key" -o /etc/apt/keyrings/kubernetes.asc
+curl -fsSL --retry 5 https://apt.grafana.com/gpg-full.key -o /etc/apt/keyrings/grafana.asc
+cat > /etc/apt/sources.list.d/monitor.list <<EOF
+deb [signed-by=/etc/apt/keyrings/kubernetes.asc] $K8S_REPO/ /
+deb [signed-by=/etc/apt/keyrings/grafana.asc] https://apt.grafana.com stable main
+EOF
+apt-get update
+apt-get install -y prometheus prometheus-node-exporter dnsperf kubectl grafana=13.4.1
+
+# Prometheus starts without the certificate files and skips the apiserver job until the reload below.
+cat > /etc/prometheus/prometheus.yml <<'EOF'
+global:
+  scrape_interval: 5s
+  scrape_timeout: 5s
+scrape_configs:
+  - job_name: node
+    static_configs:
+      - targets: ["127.0.0.1:9100"]
+        labels: {node: monitor}
+      - targets: ["${control_plane_ip}:9100"]
+        labels: {node: control-plane}
+%{ for i, ip in worker_ips ~}
+      - targets: ["${ip}:9100"]
+        labels: {node: worker-${i + 1}}
+%{ endfor ~}
+  - job_name: apiserver
+    scheme: https
+    tls_config: {ca_file: ca.crt, cert_file: client.crt, key_file: client.key}
+    static_configs:
+      - targets: ["${control_plane_ip}:6443"]
+        labels: {node: control-plane}
+  - job_name: etcd
+    static_configs:
+      - targets: ["${control_plane_ip}:2381"]
+        labels: {node: control-plane}
+  - job_name: coredns
+    static_configs:
+%{ for i, ip in coredns_ips ~}
+      - targets: ["${ip}:9153"]
+        labels: {node: worker-${i + 1}}
+%{ endfor ~}
+EOF
+echo 'ARGS="--web.listen-address=127.0.0.1:9090"' > /etc/default/prometheus
+systemctl restart prometheus
+
+cat > /etc/grafana/provisioning/datasources/prometheus.yaml <<'EOF'
+apiVersion: 1
+datasources:
+  - name: Prometheus
+    uid: prometheus
+    type: prometheus
+    url: http://127.0.0.1:9090
+    isDefault: true
+    jsonData: {timeInterval: 5s}
+EOF
+cat > /etc/grafana/provisioning/dashboards/lab.yaml <<'EOF'
+apiVersion: 1
+providers:
+  - name: lab
+    options: {path: /etc/grafana/dashboards}
+EOF
+mkdir /etc/grafana/dashboards
+cat > /etc/grafana/dashboards/lab.json <<'EOF'
+${dashboard}
+EOF
+cat >> /etc/default/grafana-server <<'EOF'
+GF_AUTH_ANONYMOUS_ENABLED=true
+GF_AUTH_ANONYMOUS_ORG_ROLE=Viewer
+GF_AUTH_BASIC_ENABLED=false
+GF_AUTH_DISABLE_LOGIN_FORM=true
+GF_SECURITY_DISABLE_INITIAL_ADMIN_CREATION=true
+GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH=/etc/grafana/dashboards/lab.json
+EOF
+systemctl enable --now grafana-server
+
+cat > /usr/local/bin/lab-probe <<'EOF'
+#!/bin/bash
+probe_kubectl() {
+  kubectl get nodes --request-timeout=30s &> /dev/null
+  echo $?
+}
+
+probe_http() {
+  curl -s -o /dev/null -m 5 -w '%%{http_code}' http://${worker_ips[1]}:30080
+}
+
+record() {
+  while true; do
+    sleep 5 &
+    time=$(date -u +%FT%TZ)
+    start=$(date +%s%3N)
+    result=$("probe_$1")
+    echo "$time,$(($(date +%s%3N) - start)),$result" >> "/var/log/lab-probe/$1.csv"
+    wait
+  done
+}
+
+record kubectl &
+record http &
+wait
+EOF
+chmod +x /usr/local/bin/lab-probe
+cat > /etc/systemd/system/lab-probe.service <<'EOF'
+[Unit]
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=root
+LogsDirectory=lab-probe
+ExecStart=/usr/local/bin/lab-probe
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+EOF
+
+snap wait system seed.loaded
+snap install aws-cli --classic
+kubeconfig=pending
+while [ "$kubeconfig" = pending ]; do
+  sleep 5
+  kubeconfig=$(/snap/bin/aws ssm get-parameter --region ${region} --name ${kubeconfig_parameter} \
+    --with-decryption --query Parameter.Value --output text || echo pending)
+done
+
+install -d -m 700 /root/.kube
+install -d -m 700 -o ubuntu -g ubuntu /home/ubuntu/.kube
+install -m 600 /dev/stdin /root/.kube/config <<< "$kubeconfig"
+install -m 600 -o ubuntu -g ubuntu /dev/stdin /home/ubuntu/.kube/config <<< "$kubeconfig"
+
+extract() {
+  kubectl config view --raw -o jsonpath="{$1}" | base64 -d |
+    install -m 400 -o prometheus /dev/stdin "/etc/prometheus/$2"
+}
+extract '.clusters[0].cluster.certificate-authority-data' ca.crt
+extract '.users[0].user.client-certificate-data' client.crt
+extract '.users[0].user.client-key-data' client.key
+systemctl reload prometheus
+systemctl enable --now lab-probe

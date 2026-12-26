@@ -1,0 +1,118 @@
+mkdir -p /etc/kubeadm/patches
+
+cat > /etc/kubernetes/kubeadm.yaml <<'EOF'
+apiVersion: kubeadm.k8s.io/v1beta4
+kind: InitConfiguration
+patches:
+  directory: /etc/kubeadm/patches
+---
+apiVersion: kubeadm.k8s.io/v1beta4
+kind: ClusterConfiguration
+kubernetesVersion: v${k8s_version}
+networking:
+  podSubnet: 10.244.0.0/16
+  serviceSubnet: 10.96.0.0/16
+apiServer:
+  # Lets kubectl on a laptop connect through an SSH tunnel
+  certSANs: ["127.0.0.1"]
+etcd:
+  local:
+    extraArgs:
+      - name: listen-metrics-urls
+        value: http://0.0.0.0:2381
+EOF
+
+%{ if apiserver_memory_limit != "" ~}
+cat > /etc/kubeadm/patches/kube-apiserver+strategic.yaml <<'EOF'
+spec:
+  containers:
+    - name: kube-apiserver
+      resources:
+        limits:
+          memory: ${apiserver_memory_limit}
+EOF
+
+%{ endif ~}
+# The host port puts the two replicas on different nodes and lets the monitor scrape each one
+cat > /etc/kubeadm/patches/corednsdeployment+strategic.yaml <<'EOF'
+spec:
+  template:
+    spec:
+      nodeSelector:
+        coredns: "true"
+      containers:
+        - name: coredns
+          resources:
+            limits:
+              memory: ${coredns_memory_limit}
+          ports:
+            - containerPort: 9153
+              hostPort: 9153
+EOF
+
+# Without --skip-token-print the join token would land in the cloud-init log
+kubeadm init --config /etc/kubernetes/kubeadm.yaml --skip-token-print
+
+install -D -m 600 /etc/kubernetes/admin.conf /root/.kube/config
+install -d -o ubuntu -g ubuntu /home/ubuntu/.kube
+install -m 600 -o ubuntu -g ubuntu /etc/kubernetes/admin.conf /home/ubuntu/.kube/config
+
+CALICO=https://raw.githubusercontent.com/projectcalico/calico/v3.33.1/manifests
+kubectl create -f $CALICO/operator-crds.yaml
+kubectl create -f $CALICO/tigera-operator.yaml
+kubectl wait --for=condition=Established crd/installations.operator.tigera.io --timeout=60s
+kubectl create -f - <<'EOF'
+apiVersion: operator.tigera.io/v1
+kind: Installation
+metadata:
+  name: default
+spec:
+  calicoNetwork:
+    bgp: Disabled
+    ipPools:
+      - cidr: 10.244.0.0/16
+        encapsulation: VXLAN
+EOF
+
+# No set -e in this script: it has to keep reporting while the API server is down
+cat > /usr/local/bin/apiserver-metrics <<'EOF'
+#!/bin/bash
+cd /var/lib/prometheus/node-exporter
+restarts=0
+while true; do
+  rss_kb=$(ps -C kube-apiserver -o rss= | tail -n 1)
+  attempt=$(crictl ps --latest --name '^kube-apiserver$' -o json 2> /dev/null | jq '.containers[0].metadata.attempt // empty')
+  restarts=$${attempt:-$restarts}
+  cat > apiserver.tmp <<METRICS
+lab_apiserver_resident_memory_bytes $(($${rss_kb:-0} * 1024))
+lab_apiserver_restarts $restarts
+METRICS
+  mv apiserver.tmp apiserver.prom
+  sleep 5
+done
+EOF
+chmod +x /usr/local/bin/apiserver-metrics
+
+cat > /etc/systemd/system/apiserver-metrics.service <<'EOF'
+[Unit]
+Description=API server memory and restarts for the node exporter
+
+[Service]
+ExecStart=/usr/local/bin/apiserver-metrics
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+EOF
+systemctl enable --now apiserver-metrics
+
+kubectl create clusterrole lab-monitor --verb=get,list --resource=nodes
+kubectl create clusterrolebinding lab-monitor --clusterrole=lab-monitor --user=lab-monitor
+
+monitor_kubeconfig=$(kubeadm kubeconfig user --config /etc/kubernetes/kubeadm.yaml --client-name lab-monitor --org system:monitoring)
+/snap/bin/aws ssm put-parameter --region ${region} --name ${kubeconfig_parameter} \
+  --type SecureString --tier Advanced --overwrite --value "$monitor_kubeconfig"
+
+join_command=$(kubeadm token create --print-join-command)
+/snap/bin/aws ssm put-parameter --region ${region} --name ${join_parameter} \
+  --type SecureString --overwrite --value "$join_command"

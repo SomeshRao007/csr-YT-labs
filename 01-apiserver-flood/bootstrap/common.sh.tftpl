@@ -1,0 +1,44 @@
+#!/bin/bash
+set -euo pipefail
+
+# cloud-init runs user data without HOME, which kubectl needs to find its config
+export HOME=/root
+export DEBIAN_FRONTEND=noninteractive
+
+hostnamectl set-hostname ${hostname}
+echo "127.0.1.1 ${hostname}" >> /etc/hosts
+
+# An automatic upgrade could restart containerd in the middle of a test
+systemctl disable --now unattended-upgrades.service apt-daily.timer apt-daily-upgrade.timer
+# apt-get update ignores the lock timeout, so a running apt-daily has to be stopped
+systemctl stop apt-daily.service
+echo 'DPkg::Lock::Timeout "300";' > /etc/apt/apt.conf.d/99-lock-timeout
+
+swapoff -a
+printf '%s\n' overlay br_netfilter > /etc/modules-load.d/kubernetes.conf
+modprobe -a overlay br_netfilter
+cat > /etc/sysctl.d/99-kubernetes.conf <<'EOF'
+net.ipv4.ip_forward = 1
+net.bridge.bridge-nf-call-iptables = 1
+net.bridge.bridge-nf-call-ip6tables = 1
+EOF
+sysctl --system
+
+K8S_VERSION=${k8s_version}
+K8S_REPO=https://pkgs.k8s.io/core:/stable:/v$${K8S_VERSION%.*}/deb/
+curl -fsSL --retry 5 "$${K8S_REPO}Release.key" -o /etc/apt/keyrings/kubernetes.asc
+echo "deb [signed-by=/etc/apt/keyrings/kubernetes.asc] $K8S_REPO /" > /etc/apt/sources.list.d/kubernetes.list
+
+apt-get update
+apt-get install -y --no-install-recommends \
+  containerd cri-tools iptables jq prometheus-node-exporter \
+  "kubelet=$K8S_VERSION-*" "kubeadm=$K8S_VERSION-*" "kubectl=$K8S_VERSION-*"
+apt-mark hold kubelet kubeadm kubectl
+
+mkdir -p /etc/containerd
+containerd config default | sed 's/SystemdCgroup = false/SystemdCgroup = true/' > /etc/containerd/config.toml
+systemctl restart containerd
+echo 'runtime-endpoint: unix:///run/containerd/containerd.sock' > /etc/crictl.yaml
+
+snap wait system seed.loaded
+snap install aws-cli --classic
