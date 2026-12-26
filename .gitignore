@@ -1,0 +1,17 @@
+# Credentials and cluster access
+.env
+.env.*
+!.env.example
+kubeconfig*
+*.kubeconfig
+*.pem
+*.key
+
+# Terraform state can hold secrets
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+
+# Private anonymisation list, never published
+denylist.txt
