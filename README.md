@@ -1,4 +1,4 @@
-# CSR-Labs
+# csr-YT-labs
 
 AI infrastructure on Kubernetes: I build it in my lab, measure it, and break it on purpose.
 
