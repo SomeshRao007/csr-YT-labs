@@ -1,0 +1,75 @@
+# w1
+2026/12/27 16:00:45 start mode=all-pods callers=10 interval=1s
+2026/12/27 16:00:55 requests=1 200=1 avg_ms=8246 read_mb=10.56
+2026/12/27 16:01:05 requests=6 200=6 avg_ms=14736 read_mb=63.38
+2026/12/27 16:01:15 requests=1 200=1 avg_ms=27871 read_mb=10.56
+2026/12/27 16:01:25 requests=6 200=6 avg_ms=24968 read_mb=63.16
+2026/12/27 16:01:35 requests=3 200=3 avg_ms=29630 read_mb=31.47
+2026/12/27 16:01:45 requests=7 200=7 avg_ms=21904 read_mb=73.12
+2026/12/27 16:01:55 requests=1 200=1 avg_ms=11765 read_mb=10.47
+2026/12/27 16:02:05 requests=6 200=6 avg_ms=22400 read_mb=63.08
+2026/12/27 16:02:15 requests=2 200=2 avg_ms=12534 read_mb=21.06
+2026/12/27 16:02:25 requests=4 200=4 avg_ms=29369 read_mb=41.95
+2026/12/27 16:02:35 requests=2 200=2 avg_ms=34061 read_mb=21.09
+2026/12/27 16:02:45 requests=6 200=6 avg_ms=32025 read_mb=63.26
+2026/12/27 16:02:55 requests=3 200=3 avg_ms=23059 read_mb=31.64
+2026/12/27 16:03:05 requests=4 200=4 avg_ms=23684 read_mb=42.44
+2026/12/27 16:03:15 requests=4 200=4 avg_ms=24704 read_mb=42.42
+2026/12/27 16:03:25 requests=3 200=3 avg_ms=23781 read_mb=31.80
+2026/12/27 16:03:35 requests=2 200=2 avg_ms=21551 read_mb=21.07
+2026/12/27 16:03:45 requests=5 200=5 avg_ms=28680 read_mb=52.90
+2026/12/27 16:03:55 requests=8 200=3 403=5 avg_ms=10311 read_mb=31.89
+2026/12/27 16:04:05 requests=44 200=6 403=38 avg_ms=4333 read_mb=63.85
+2026/12/27 16:04:15 requests=100 200=1 403=99 avg_ms=283 read_mb=10.67
+2026/12/27 16:04:25 requests=100 403=100 avg_ms=0 read_mb=0.03
+2026/12/27 16:04:35 requests=100 403=100 avg_ms=0 read_mb=0.03
+# w2
+2026/12/27 16:00:45 start mode=all-pods callers=10 interval=1s
+2026/12/27 16:00:55 requests=0 avg_ms=0 read_mb=0.00
+2026/12/27 16:01:05 requests=3 200=3 avg_ms=15504 read_mb=31.69
+2026/12/27 16:01:15 requests=4 200=4 avg_ms=23764 read_mb=42.04
+2026/12/27 16:01:25 requests=7 200=7 avg_ms=23582 read_mb=73.95
+2026/12/27 16:01:35 requests=4 200=4 avg_ms=16491 read_mb=42.29
+2026/12/27 16:01:45 requests=3 200=3 avg_ms=23077 read_mb=31.50
+2026/12/27 16:01:55 requests=3 200=3 avg_ms=21211 read_mb=31.41
+2026/12/27 16:02:05 requests=5 200=5 avg_ms=23938 read_mb=52.72
+2026/12/27 16:02:15 requests=2 200=2 avg_ms=45209 read_mb=20.92
+2026/12/27 16:02:25 requests=5 200=5 avg_ms=24283 read_mb=52.45
+2026/12/27 16:02:35 requests=5 200=5 avg_ms=25018 read_mb=52.61
+2026/12/27 16:02:45 requests=3 200=3 avg_ms=18099 read_mb=31.47
+2026/12/27 16:02:55 requests=3 200=3 avg_ms=27624 read_mb=31.54
+2026/12/27 16:03:05 requests=6 200=6 avg_ms=25182 read_mb=63.45
+2026/12/27 16:03:15 requests=3 200=3 avg_ms=23397 read_mb=31.78
+2026/12/27 16:03:25 requests=5 200=5 avg_ms=21104 read_mb=52.92
+2026/12/27 16:03:35 requests=3 200=3 avg_ms=22742 read_mb=31.85
+2026/12/27 16:03:45 requests=5 200=5 avg_ms=26838 read_mb=53.18
+2026/12/27 16:03:55 requests=3 200=2 403=1 avg_ms=12772 read_mb=21.27
+2026/12/27 16:04:05 requests=32 200=4 403=28 avg_ms=3620 read_mb=42.54
+2026/12/27 16:04:15 requests=94 200=4 403=90 avg_ms=1330 read_mb=42.55
+2026/12/27 16:04:25 requests=100 403=100 avg_ms=1 read_mb=0.03
+2026/12/27 16:04:35 requests=100 403=100 avg_ms=1 read_mb=0.03
+# w3
+2026/12/27 16:00:45 start mode=all-pods callers=10 interval=1s
+2026/12/27 16:00:55 requests=0 avg_ms=0 read_mb=0.00
+2026/12/27 16:01:05 requests=1 200=1 avg_ms=18912 read_mb=10.56
+2026/12/27 16:01:15 requests=3 200=3 avg_ms=25395 read_mb=31.69
+2026/12/27 16:01:25 requests=9 200=9 avg_ms=27541 read_mb=95.08
+2026/12/27 16:01:35 requests=2 200=2 avg_ms=15046 read_mb=20.93
+2026/12/27 16:01:45 requests=3 200=3 avg_ms=19438 read_mb=31.48
+2026/12/27 16:01:55 requests=3 200=3 avg_ms=26816 read_mb=31.28
+2026/12/27 16:02:05 requests=6 200=6 avg_ms=27888 read_mb=62.80
+2026/12/27 16:02:15 requests=4 200=4 avg_ms=20431 read_mb=42.11
+2026/12/27 16:02:25 requests=2 200=2 avg_ms=18545 read_mb=20.92
+2026/12/27 16:02:35 requests=4 200=4 avg_ms=28723 read_mb=42.16
+2026/12/27 16:02:45 requests=5 200=5 avg_ms=28789 read_mb=52.81
+2026/12/27 16:02:55 requests=4 200=4 avg_ms=23154 read_mb=42.21
+2026/12/27 16:03:05 requests=5 200=5 avg_ms=21219 read_mb=52.88
+2026/12/27 16:03:15 requests=3 200=3 avg_ms=22383 read_mb=31.75
+2026/12/27 16:03:25 requests=4 200=4 avg_ms=23707 read_mb=42.30
+2026/12/27 16:03:35 requests=2 200=2 avg_ms=24499 read_mb=21.18
+2026/12/27 16:03:45 requests=7 200=7 avg_ms=19431 read_mb=74.36
+2026/12/27 16:03:55 requests=6 200=3 403=3 avg_ms=16368 read_mb=31.85
+2026/12/27 16:04:05 requests=39 200=6 403=33 avg_ms=3579 read_mb=63.90
+2026/12/27 16:04:15 requests=97 200=2 403=95 avg_ms=567 read_mb=21.31
+2026/12/27 16:04:25 requests=100 403=100 avg_ms=1 read_mb=0.03
+2026/12/27 16:04:35 requests=100 403=100 avg_ms=1 read_mb=0.03

@@ -73,18 +73,63 @@ These runs had no flood: the API server was switched off by hand, with 50,000 po
 
 **10. A node cache buys seconds, not safety.** NodeLocal DNSCache keeps good answers for 30 s. The probe kept getting answers for about 21 s, then failed like before. That is the pattern OpenAI described: caches hide a DNS failure until they expire.
 
+## Recover: getting out of the flood
+
+Recorded on 27 December 2026 on one new cluster, at 50,000 pods and 10 callers per node. Each run let the flood go for 3 minutes, then tried one way out. The cluster was reset between runs. Times are seconds from the start of the recovery, from `recovery.csv`.
+
+| Folder | What we did | Action finished | Flood off | kubectl fast again |
+|---|---|---|---|---|
+| `8-recover-admin` | Delete the DaemonSet with `admin.conf` | 5 | **360** | 359 |
+| `8-recover-super-admin` | Delete the DaemonSet with `super-admin.conf` | 15 | 26 | 27 |
+| `8-recover-delete-pods` | Delete the DaemonSet, then its pods by hand | 17 | 17 | 16 |
+| `8-recover-delete-pods-no-controller-manager` | The same, with the controller manager switched off by us | 23 | 23 | 27 |
+| `8-recover-revoke` | Delete the agent's ClusterRoleBinding | 4 | 8 | 24 |
+| `8-recover-cut-off-host` | Firewall rule on the control plane, delete both, remove the rule | 27 | 32 | 1 |
+| `8-recover-cut-off-aws` | The same with the AWS security group | 149 | 149 | 148 |
+
+"Flood off" means the agent processes are gone, or refused in the `revoke` run. "Fast" means six `kubectl get nodes` in a row under 1 s. The run without a controller manager is not in `recovery.csv`.
+
+**11. We were never locked out, but the delete didn't always work.** Every delete was accepted within 23 s. With `admin.conf` the flood still went on for 6 minutes. The API server and controller manager had just restarted, and the controller manager needed almost 3 minutes to start its controllers. Its garbage collector, which removes the pods, then timed out loading the cluster's objects. See `8-recover-admin/controller-manager.log`.
+
+**12. `super-admin.conf` was not what made the difference.** Its run was faster because the controller manager was already up. The two deletes took 5 s and 15 s to be accepted.
+
+**13. The two commands that don't need the controller manager always worked.** Deleting the pods by hand, and taking away the agent's permission. After the second one the agents keep running, but each request gets a cheap 403.
+
+**14. Removing the security group rule did not stop the flood.** After 2 minutes `kubectl` was still slow. AWS lets connections that are already open continue, and the agents reuse theirs. The cluster recovered only when the DaemonSet and pods were deleted. The firewall rule on the machine worked at once.
+
+## Prevent: the same flood with one fix in place
+
+| Folder | Fix | kubectl p50 / max | Control plane CPU, average | API server memory, max | Result |
+|---|---|---|---|---|---|
+| `9-prevent-cap` | APF level with 1 share for the agent | 0.35 / 0.7 s | 46% | 3.1 GB | Healthy |
+| `9-prevent-own-node` | Each agent asks only for its own node's pods | 0.31 / 1.6 s | 23% | 3.1 GB | Healthy |
+| `9-prevent-phased-rollout` | One node at a time, stop on an alert | 0.36 / 1.9 s | 66%, 100% at the peak | 4.7 GB | Stopped on the first node |
+
+**15. The cap protects the cluster, not the agent.** Nearly all of the agent's requests got a 429. Fixing the request is the real repair. The cap also ended a flood that was already running: in a filmed run `kubectl get nodes` went from 10.4 s to 0.4 s.
+
+**16. One node was enough to see the problem.** Ten callers on worker-1 took the control plane to 100% CPU. The `ApiServerOverloaded` alert stopped the rollout after 61 s, and the agent was gone 3 s later. In this lab one node is a third of the whole flood, so on a large cluster the first node would be much harder to notice.
+
+## DNS under churn and load
+
+| Folder | What we did | Result |
+|---|---|---|
+| `d3-churn-50` | Replaced about 28 fake pods a second for 2.5 minutes, 170 MiB CoreDNS limit | No failed lookups, CoreDNS memory stayed at about 95 MB |
+| `d4-flood-dns-churn` | API flood, DNS load and churn together for 5 minutes, CoreDNS limit lowered to 110 MiB | The control plane broke, CoreDNS didn't restart, 19 of 1,798 lookups (1%) timed out |
+
+**17. We could not make DNS fail by itself.** In D4 two test pods weren't scheduled in time and the scheduler and controller manager restarted, but CoreDNS kept answering from memory. Each was tried once. DNS failed only when CoreDNS was restarted while the API server was off.
+
 ## Limits
 
 - **Small cluster:** 3 real workers and 1 control plane. The other nodes and pods are fake, made with KWOK.
 - **Not the same request:** OpenAI never published the exact API call, so this is the same failure pattern, not a replay.
 - **The repeats weren't on fresh clusters.** Run 1 had its own cluster. Runs 2 to 4 shared one with the `exempt` and 2 GiB runs, so its scheduler and controller manager had restarted before. That made their restart back-off longer, up to 5 minutes, and probably kept the flood going longer after the delete.
+- **Each recovery and fix was run once,** all on one cluster that had already been through D3 and D4. How fast a plain delete works depends on the state of the controller manager at that moment.
 - **`/readyz` was not probed on its own.** The failures come from Kubernetes events and pod status. For the 26 December runs those events weren't saved, so a "slow" run from that day may also have failed `/readyz` for a moment.
 - **DNS load:** the load generator's own worker was at 97% CPU, so 29,000 queries/s is its limit, not the limit of CoreDNS.
 
 ## Not tested
 
 - 100 callers at 50,000 pods. On 26 December that cluster was too overloaded to accept the change.
-- DNS under constant pod churn (D3), and the flood, DNS load and churn together (D4).
 - The same flood on Kubernetes 1.32.
 
 ## Files in each folder

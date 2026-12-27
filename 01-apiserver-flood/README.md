@@ -115,9 +115,37 @@ To save a run, note its start and end in UTC. Then, on your laptop in `probes/`:
 | 10,000 | 100, 2 GiB memory limit | 3.8 s | **Broken** |
 | 50,000 | 10 | 7 to 8 s | **Broken**, 4 runs out of 4 |
 
-The demo app and DNS answered every probe in every flood run. DNS failed only after CoreDNS was restarted with the API server off.
+The demo app answered every probe in every flood run. DNS did too, except for 1% timeouts when we added heavy DNS load and pod churn. It failed completely only after CoreDNS was restarted with the API server off.
 
 The [observations](results/README.md) explain how each one broke, what stayed up, and what the lab can't tell you.
+
+## Get out of it
+
+Run these on your laptop in `probes/`. Each one waits for the cluster and adds its timings to `results/recovery.csv`:
+
+```bash
+./recover.sh MONITOR_IP flood
+./recover.sh MONITOR_IP revoke
+./recover.sh MONITOR_IP reset
+```
+
+Run `./recover.sh` alone to see all six ways out. `reset` also clears the restart back-off, so the next run starts clean.
+
+| What we did during the flood | Flood off after |
+|---|---|
+| Take away the agent's permission | 8 s |
+| Delete the DaemonSet and its pods by hand | 17 s |
+| Delete only the DaemonSet | 26 s in one run, 360 s in another |
+| Close port 6443 with a firewall rule on the control plane | 32 s |
+| Close port 6443 with the security group | Didn't stop it |
+
+## Prevent it
+
+- **Fix the agent:** `MODE=own-node` in `agent.yaml` makes each pod ask only for its own node's pods.
+- **Cap it:** `kubectl apply -f flowschemas.yaml -l flood=cap`
+- **Roll out one node at a time:** `./rollout.sh MONITOR_IP`, in `probes/`, puts the bad agent on one node and takes it off again when the `ApiServerOverloaded` alert fires.
+
+All three kept the control plane working at 50,000 pods.
 
 ## Clean up
 

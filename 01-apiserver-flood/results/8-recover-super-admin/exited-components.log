@@ -1,0 +1,40 @@
+## kube-scheduler attempt 2
+E1227 15:42:21.420777       1 reflector.go:227] "Failed to watch" err="poddisruptionbudgets.policy is forbidden: User \"system:kube-scheduler\" cannot watch resource \"poddisruptionbudgets\" in API group \"policy\" at the cluster scope" logger="UnhandledError" reflector="k8s.io/client-go/informers/factory.go:188" type="*v1.PodDisruptionBudget"
+E1227 15:42:21.436251       1 reflector.go:227] "Failed to watch" err="resourceslices.resource.k8s.io is forbidden: User \"system:kube-scheduler\" cannot watch resource \"resourceslices\" in API group \"resource.k8s.io\" at the cluster scope" logger="UnhandledError" reflector="k8s.io/client-go/informers/factory.go:188" type="*api.ResourceSlice"
+E1227 15:42:21.437112       1 reflector.go:227] "Failed to watch" err="namespaces is forbidden: User \"system:kube-scheduler\" cannot watch resource \"namespaces\" in API group \"\" at the cluster scope" logger="UnhandledError" reflector="k8s.io/client-go/informers/factory.go:188" type="*v1.Namespace"
+E1227 15:42:21.437347       1 reflector.go:227] "Failed to watch" err="statefulsets.apps is forbidden: User \"system:kube-scheduler\" cannot watch resource \"statefulsets\" in API group \"apps\" at the cluster scope" logger="UnhandledError" reflector="k8s.io/client-go/informers/factory.go:188" type="*v1.StatefulSet"
+E1227 15:42:21.457931       1 reflector.go:227] "Failed to watch" err="failed to list *v1.Pod: pods is forbidden: User \"system:kube-scheduler\" cannot list resource \"pods\" in API group \"\" at the cluster scope" logger="UnhandledError" reflector="k8s.io/client-go/informers/factory.go:188" type="*v1.Pod"
+I1227 15:45:33.186237       1 leaderelection.go:360] "Attempting to acquire leader lease..." lock="kube-system/kube-scheduler"
+I1227 15:45:37.311543       1 leaderelection.go:375] "Successfully acquired lease" lock="kube-system/kube-scheduler"
+E1227 15:48:12.663207       1 leaderelection.go:815] "Failed to update lease" err="Put \"https://10.50.1.10:6443/apis/coordination.k8s.io/v1/namespaces/kube-system/leases/kube-scheduler?timeout=5s\": context deadline exceeded" lock="kube-system/kube-scheduler"
+I1227 15:48:12.663266       1 leaderelection.go:407] "Failed to renew lease" lock="kube-system/kube-scheduler" err="context deadline exceeded"
+I1227 15:48:20.274615       1 tlsconfig.go:258] "Shutting down DynamicServingCertificateController"
+I1227 15:48:20.275042       1 configmap_cafile_content.go:226] "Shutting down controller" name="client-ca::kube-system::extension-apiserver-authentication::client-ca-file"
+I1227 15:48:20.275083       1 configmap_cafile_content.go:226] "Shutting down controller" name="client-ca::kube-system::extension-apiserver-authentication::requestheader-client-ca-file"
+I1227 15:48:20.275105       1 requestheader_controller.go:194] Shutting down RequestHeaderAuthRequestController
+I1227 15:48:20.275196       1 server.go:285] "[graceful-termination] secure server is exiting"
+E1227 15:48:20.275207       1 server.go:343] "Leaderelection lost"
+## kube-controller-manager attempt 5
+E1227 15:39:50.030937       1 options.go:205] The manifest file is empty, ignoring.
+I1227 15:39:50.046064       1 leaderelection.go:360] "Attempting to acquire leader lease..." lock="kube-system/kube-controller-manager"
+I1227 15:40:18.983790       1 leaderelection.go:375] "Successfully acquired lease" lock="kube-system/kube-controller-manager"
+I1227 15:40:18.984694       1 event.go:395] "Event occurred" object="kube-system/kube-controller-manager" fieldPath="" kind="Lease" apiVersion="coordination.k8s.io/v1" type="Normal" reason="LeaderElection" message="control-plane_8b6ea1e1-6078-4e2a-a05c-3cb7201ed698 became leader"
+E1227 15:41:55.011527       1 leaderelection.go:815] "Failed to update lease" err="Put \"https://10.50.1.10:6443/apis/coordination.k8s.io/v1/namespaces/kube-system/leases/kube-controller-manager?timeout=5s\": context deadline exceeded" lock="kube-system/kube-controller-manager"
+I1227 15:41:55.011581       1 leaderelection.go:407] "Failed to renew lease" lock="kube-system/kube-controller-manager" err="context deadline exceeded"
+E1227 15:41:55.011631       1 controllermanager.go:441] "leaderelection lost/stopped"
+## kube-apiserver attempt 0
+I1227 15:42:10.847906       1 controller.go:95] "Shutting down OpenAPI V3 AggregationController"
+I1227 15:42:10.847974       1 controller.go:93] "Shutting down OpenAPI AggregationController"
+I1227 15:42:10.851724       1 dynamic_serving_content.go:153] "Shutting down controller" name="aggregator-proxy-cert::/etc/kubernetes/pki/front-proxy-client.crt::/etc/kubernetes/pki/front-proxy-client.key"
+I1227 15:42:10.851758       1 dynamic_cafile_content.go:175] "Shutting down controller" name="client-ca-bundle::/etc/kubernetes/pki/ca.crt"
+I1227 15:42:10.852418       1 repairip.go:246] Shutting down ipallocator-repair-controller
+I1227 15:42:10.852531       1 tlsconfig.go:258] "Shutting down DynamicServingCertificateController"
+I1227 15:42:10.856701       1 dynamic_serving_content.go:153] "Shutting down controller" name="serving-cert::/etc/kubernetes/pki/apiserver.crt::/etc/kubernetes/pki/apiserver.key"
+I1227 15:42:10.856830       1 dynamic_cafile_content.go:175] "Shutting down controller" name="request-header::/etc/kubernetes/pki/front-proxy-ca.crt"
+E1227 15:42:11.397295       1 writers.go:137] "Unhandled Error" err="apiserver was unable to write a application/vnd.kubernetes.protobuf response: http: Handler timeout" logger="UnhandledError"
+E1227 15:42:11.397530       1 status.go:71] "Unhandled Error" err="apiserver received an error that is not an metav1.Status: &errors.errorString{s:\"http: Handler timeout\"}: http: Handler timeout" logger="UnhandledError"
+E1227 15:42:11.399229       1 writers.go:151] "Unhandled Error" err="apiserver was unable to write a fallback application/vnd.kubernetes.protobuf response: http: Handler timeout" logger="UnhandledError"
+E1227 15:42:11.399421       1 timeout.go:140] "Post-timeout activity" logger="UnhandledError" timeElapsed="3.38µs" method="POST" path="/apis/crd.projectcalico.org/v1/tiers" result=null
+E1227 15:42:11.632991       1 finisher.go:175] "Unhandled Error" err="FinishRequest: post-timeout activity - time-elapsed: 235.339927ms, panicked: false, err: tiers.crd.projectcalico.org \"kube-baseline\" already exists, panic-reason: <nil>" logger="UnhandledError"
+E1227 15:42:13.864236       1 typeconverter.go:83] "Unhandled Error" err="failed to fetch openapi paths: Get \"https://[::1]:6443/openapi/v3\": dial tcp [::1]:6443: connect: connection refused" logger="UnhandledError"
+E1227 15:42:18.837129       1 typeconverter.go:83] "Unhandled Error" err="failed to fetch openapi paths: Get \"https://[::1]:6443/openapi/v3\": dial tcp [::1]:6443: connect: connection refused" logger="UnhandledError"
