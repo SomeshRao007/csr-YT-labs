@@ -1,0 +1,66 @@
+# w1
+2026/12/26 17:32:38 start mode=all-pods callers=10 interval=1s
+2026/12/26 17:32:48 requests=0 avg_ms=0 read_mb=0.00
+2026/12/26 17:32:58 requests=3 200=3 avg_ms=16670 read_mb=31.67
+2026/12/26 17:33:08 requests=4 200=4 avg_ms=24401 read_mb=42.23
+2026/12/26 17:33:18 requests=4 200=4 avg_ms=17310 read_mb=42.32
+2026/12/26 17:33:28 requests=2 200=2 avg_ms=40359 read_mb=21.11
+2026/12/26 17:33:38 requests=7 200=7 avg_ms=26301 read_mb=74.09
+2026/12/26 17:33:48 requests=3 200=3 avg_ms=25928 read_mb=31.72
+2026/12/26 17:33:58 requests=4 200=4 avg_ms=22213 read_mb=42.28
+2026/12/26 17:34:08 requests=4 200=4 avg_ms=23573 read_mb=42.39
+2026/12/26 17:34:18 requests=2 200=2 avg_ms=34530 read_mb=21.19
+2026/12/26 17:34:28 requests=7 200=7 avg_ms=23426 read_mb=73.98
+2026/12/26 17:34:38 requests=2 200=2 avg_ms=25912 read_mb=21.20
+2026/12/26 17:34:48 requests=5 200=5 avg_ms=21999 read_mb=52.72
+2026/12/26 17:34:58 requests=4 200=4 avg_ms=24764 read_mb=42.22
+2026/12/26 17:35:08 requests=2 200=2 avg_ms=24225 read_mb=21.14
+2026/12/26 17:35:18 requests=2 200=2 avg_ms=22609 read_mb=21.15
+2026/12/26 17:35:28 requests=4 200=4 avg_ms=20937 read_mb=42.28
+2026/12/26 17:35:38 requests=5 200=5 avg_ms=29686 read_mb=52.82
+2026/12/26 17:35:48 requests=4 200=4 avg_ms=21553 read_mb=42.23
+2026/12/26 17:35:58 requests=5 200=4 error=1 avg_ms=33789 read_mb=42.23 last_error="Get \"https://10.96.0.1:443/api/v1/pods\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+# w2
+2026/12/26 17:32:38 start mode=all-pods callers=10 interval=1s
+2026/12/26 17:32:48 requests=0 avg_ms=0 read_mb=0.00
+2026/12/26 17:32:58 requests=3 200=3 avg_ms=18357 read_mb=31.67
+2026/12/26 17:33:08 requests=4 200=4 avg_ms=23981 read_mb=42.23
+2026/12/26 17:33:18 requests=3 200=3 avg_ms=28588 read_mb=31.66
+2026/12/26 17:33:28 requests=5 200=5 avg_ms=22260 read_mb=53.04
+2026/12/26 17:33:38 requests=3 200=3 avg_ms=27154 read_mb=31.85
+2026/12/26 17:33:48 requests=5 200=5 avg_ms=27582 read_mb=52.84
+2026/12/26 17:33:58 requests=2 200=2 avg_ms=15832 read_mb=21.19
+2026/12/26 17:34:08 requests=5 200=5 avg_ms=26284 read_mb=52.80
+2026/12/26 17:34:18 requests=5 200=5 avg_ms=22332 read_mb=52.85
+2026/12/26 17:34:28 requests=2 200=2 avg_ms=27638 read_mb=21.15
+2026/12/26 17:34:38 requests=8 200=8 avg_ms=23997 read_mb=84.75
+2026/12/26 17:34:48 requests=1 200=1 avg_ms=23712 read_mb=10.54
+2026/12/26 17:34:58 requests=3 200=3 avg_ms=20570 read_mb=31.60
+2026/12/26 17:35:08 requests=5 200=5 avg_ms=27219 read_mb=52.78
+2026/12/26 17:35:18 requests=2 200=2 avg_ms=33746 read_mb=21.21
+2026/12/26 17:35:28 requests=4 200=4 avg_ms=15888 read_mb=42.23
+2026/12/26 17:35:38 requests=2 200=2 avg_ms=37832 read_mb=21.12
+2026/12/26 17:35:48 requests=5 200=5 avg_ms=25530 read_mb=52.79
+2026/12/26 17:35:58 requests=3 200=1 error=2 avg_ms=50292 read_mb=10.56 last_error="Get \"https://10.96.0.1:443/api/v1/pods\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+# w3
+2026/12/26 17:32:38 start mode=all-pods callers=10 interval=1s
+2026/12/26 17:32:48 requests=0 avg_ms=0 read_mb=0.00
+2026/12/26 17:32:58 requests=3 200=3 avg_ms=17053 read_mb=31.67
+2026/12/26 17:33:08 requests=3 200=3 avg_ms=21311 read_mb=31.69
+2026/12/26 17:33:18 requests=4 200=4 avg_ms=30768 read_mb=42.21
+2026/12/26 17:33:28 requests=4 200=4 avg_ms=30344 read_mb=42.30
+2026/12/26 17:33:38 requests=5 200=5 avg_ms=24509 read_mb=52.82
+2026/12/26 17:33:48 requests=3 200=3 avg_ms=26098 read_mb=31.65
+2026/12/26 17:33:58 requests=2 200=2 avg_ms=23678 read_mb=21.13
+2026/12/26 17:34:08 requests=3 200=3 avg_ms=35004 read_mb=31.68
+2026/12/26 17:34:18 requests=5 200=5 avg_ms=28198 read_mb=52.83
+2026/12/26 17:34:28 requests=5 200=5 avg_ms=20711 read_mb=52.88
+2026/12/26 17:34:38 requests=4 200=4 avg_ms=22117 read_mb=42.28
+2026/12/26 17:34:48 requests=3 200=3 avg_ms=26687 read_mb=31.72
+2026/12/26 17:34:58 requests=3 200=3 avg_ms=24391 read_mb=31.61
+2026/12/26 17:35:08 requests=4 200=4 avg_ms=22035 read_mb=42.39
+2026/12/26 17:35:18 requests=2 200=2 avg_ms=36866 read_mb=21.21
+2026/12/26 17:35:28 requests=5 200=5 avg_ms=22150 read_mb=52.86
+2026/12/26 17:35:38 requests=5 200=5 avg_ms=20979 read_mb=52.81
+2026/12/26 17:35:48 requests=5 200=5 avg_ms=31482 read_mb=52.81
+2026/12/26 17:35:58 requests=4 200=4 avg_ms=19875 read_mb=42.23

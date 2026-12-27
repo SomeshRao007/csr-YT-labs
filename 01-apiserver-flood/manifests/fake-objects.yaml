@@ -1,0 +1,5 @@
+# The nodes, Services and pods come from fake-objects.sh
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: fake

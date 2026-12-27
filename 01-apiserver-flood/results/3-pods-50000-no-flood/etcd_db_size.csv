@@ -1,0 +1,14 @@
+time,series,value
+2026-12-26T17:31:26Z,node=control-plane,503418880
+2026-12-26T17:31:31Z,node=control-plane,503906304
+2026-12-26T17:31:36Z,node=control-plane,504360960
+2026-12-26T17:31:41Z,node=control-plane,504856576
+2026-12-26T17:31:46Z,node=control-plane,505294848
+2026-12-26T17:31:51Z,node=control-plane,505843712
+2026-12-26T17:31:56Z,node=control-plane,506322944
+2026-12-26T17:32:01Z,node=control-plane,506867712
+2026-12-26T17:32:06Z,node=control-plane,507346944
+2026-12-26T17:32:11Z,node=control-plane,507891712
+2026-12-26T17:32:16Z,node=control-plane,508350464
+2026-12-26T17:32:21Z,node=control-plane,508874752
+2026-12-26T17:32:26Z,node=control-plane,509349888

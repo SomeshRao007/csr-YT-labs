@@ -1,0 +1,82 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: telemetry
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: telemetry-agent
+  namespace: telemetry
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: telemetry-agent
+rules:
+  - apiGroups: [""]
+    resources: [pods]
+    verbs: [list]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: telemetry-agent
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: telemetry-agent
+subjects:
+  - kind: ServiceAccount
+    name: telemetry-agent
+    namespace: telemetry
+---
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: telemetry-agent
+  namespace: telemetry
+spec:
+  selector:
+    matchLabels:
+      app: telemetry-agent
+  updateStrategy:
+    rollingUpdate:
+      # Every node gets a new CALLERS value at the same time
+      maxUnavailable: 100%
+  template:
+    metadata:
+      labels:
+        app: telemetry-agent
+    spec:
+      serviceAccountName: telemetry-agent
+      terminationGracePeriodSeconds: 1
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65534
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: agent
+          image: somesh0007/outatgedemo:v1.0.0
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: CALLERS
+              value: "1"
+            - name: INTERVAL
+              value: 1s
+            - name: MODE
+              value: all-pods
+            - name: NODE_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: spec.nodeName
+          resources:
+            requests:
+              cpu: 50m
+              memory: 32Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]

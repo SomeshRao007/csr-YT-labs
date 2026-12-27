@@ -1,0 +1,65 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: dns-load
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: queries
+  namespace: dns-load
+data:
+  queries.txt: |
+    kubernetes.default.svc.cluster.local. A
+    missing-1.default.svc.cluster.local. A
+    kube-dns.kube-system.svc.cluster.local. A
+    missing-2.kube-system.svc.cluster.local. A
+    demo-app.default.svc.cluster.local. A
+    missing-3.default.svc.cluster.local. A
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dns-load
+  namespace: dns-load
+spec:
+  replicas: 0
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: dns-load
+  template:
+    metadata:
+      labels:
+        app: dns-load
+    spec:
+      nodeSelector:
+        kubernetes.io/hostname: worker-3
+      # The install must not depend on the DNS under test
+      dnsPolicy: Default
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 0
+      containers:
+        - name: dnsperf
+          image: ubuntu:24.04
+          env:
+            - name: QPS
+              value: "10000"
+          command: [bash, -ec]
+          args:
+            - |
+              apt-get update -qq
+              DEBIAN_FRONTEND=noninteractive apt-get install -yqq --no-install-recommends dnsperf > /dev/null
+              # One line per failed query would push the statistics out of the log
+              while true; do
+                dnsperf -s 10.96.0.10 -d /queries/queries.txt -l 30 -Q "$QPS" \
+                  -c 100 -T 2 -q 20000 -O suppress=timeout,sendfailed,congestion
+              done
+          volumeMounts:
+            - name: queries
+              mountPath: /queries
+      volumes:
+        - name: queries
+          configMap:
+            name: queries
