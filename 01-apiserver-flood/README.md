@@ -4,7 +4,7 @@ Can one badly configured DaemonSet take down a Kubernetes 1.38 control plane?
 
 **Video:** not published yet · **Source incident:** [OpenAI, 11 Dec 2024](https://status.openai.com/incidents/ctrsv3lwd797/write-up)
 
-The cluster and its monitoring are ready. The flood itself comes next.
+**Yes.** With 50,000 pods in the cluster, a DaemonSet on 3 nodes that lists every pod broke it in all four runs. Read the [observations](results/README.md) for the numbers.
 
 ## Setup
 
@@ -55,6 +55,69 @@ kubectl get pods -A -o wide
 All four nodes are `Ready`, and CoreDNS runs on worker-1 and worker-2. In Grafana, every line in "Targets up" is green.
 
 `kubectl get tigerastatus` shows `tiers` as degraded. That is expected: it needs the Calico API server, which this lab leaves out.
+
+## Break it
+
+Load the cluster with fake nodes and pods. They come from [KWOK](https://kwok.sigs.k8s.io/), so only the API server and etcd see them. Copy the files over from your laptop, with the monitor's address from `terraform output`:
+
+```bash
+scp -r -J ubuntu@MONITOR_IP manifests probes/schedule.sh ubuntu@10.50.1.10:
+scp -J ubuntu@MONITOR_IP probes/dns.sh ubuntu@10.50.1.13:
+```
+
+On the control plane, in `manifests/`:
+
+```bash
+kubectl apply -k kwok
+kubectl wait --for=condition=Established crd/stages.kwok.x-k8s.io
+kubectl apply -f https://github.com/kubernetes-sigs/kwok/releases/download/v0.8.0/stage-fast.yaml
+kubectl apply -f demo-app.yaml -f fake-objects.yaml -f dns-load.yaml
+./fake-objects.sh nodes 1000
+./fake-objects.sh services 500
+./fake-objects.sh pods 1 10000
+```
+
+Start the probes: `~/schedule.sh` on the control plane and `~/dns.sh` on worker-3. The monitor already probes `kubectl` and the demo app.
+
+Then start the flood and raise the number of callers per node:
+
+```bash
+kubectl apply -f agent.yaml
+kubectl -n telemetry set env ds/telemetry-agent CALLERS=10
+```
+
+For the step that breaks it, delete the DaemonSet, grow the cluster, and start the same flood again:
+
+```bash
+./fake-objects.sh pods 10001 50000
+```
+
+Two other ways to break it, at 10,000 pods with `CALLERS=100`:
+
+- **The human mistake:** `kubectl apply -f flowschemas.yaml -l flood=exempt` stops the API server from throttling the agent.
+- **A small control plane:** `terraform apply -var apiserver_memory_limit=2Gi` on a new cluster.
+
+To save a run, note its start and end in UTC. Then, on your laptop in `probes/`:
+
+```bash
+./collect.sh MONITOR_IP my-run 2027-01-05T10:00:00Z 2027-01-05T10:05:00Z
+./summary.sh ../results/my-run
+```
+
+## What happened
+
+| Pods | Callers per node | `kubectl get nodes`, p50 | Result |
+|---|---|---|---|
+| 10,000 | 0 | 0.3 s | Healthy |
+| 10,000 | 10 | 3.0 s | Slow |
+| 10,000 | 100 | 5.4 s | Slow, throttled by the API server |
+| 10,000 | 100, agent `exempt` | 1.0 s, worst 27 s | **Broken** |
+| 10,000 | 100, 2 GiB memory limit | 3.8 s | **Broken** |
+| 50,000 | 10 | 7 to 8 s | **Broken**, 4 runs out of 4 |
+
+The demo app and DNS answered every probe in every flood run. DNS failed only after CoreDNS was restarted with the API server off.
+
+The [observations](results/README.md) explain how each one broke, what stayed up, and what the lab can't tell you.
 
 ## Clean up
 

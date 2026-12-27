@@ -1,0 +1,34 @@
+DNS Performance Testing Tool
+Version 2.14.0
+[Status] Command line: dnsperf -s 10.96.0.10 -d /queries/queries.txt -l 30 -Q 100000 -c 100 -T 2 -q 20000 -O suppress=timeout,sendfailed,congestion
+[Status] Sending queries (to 10.96.0.10:53)
+[Status] Started at: Sun Dec 27 13:33:09 2026
+[Status] Stopping after 30.000000 seconds
+[Status] Testing complete (time limit)
+Statistics:
+  Queries sent:         433168
+  Queries completed:    317129 (73.21%)
+  Queries lost:         116039 (26.79%)
+  Response codes:       NOERROR 158571 (50.00%), NXDOMAIN 158558 (50.00%)
+  Average packet size:  request 54, response 126
+  Run time (s):         30.010373
+  Queries per second:   10567.312842
+  Average Latency (s):  0.016497 (min 0.000184, max 0.089892)
+  Latency StdDev (s):   0.009954
+DNS Performance Testing Tool
+Version 2.14.0
+[Status] Command line: dnsperf -s 10.96.0.10 -d /queries/queries.txt -l 30 -Q 100000 -c 100 -T 2 -q 20000 -O suppress=timeout,sendfailed,congestion
+[Status] Sending queries (to 10.96.0.10:53)
+[Status] Started at: Sun Dec 27 13:33:44 2026
+[Status] Stopping after 30.000000 seconds
+[Status] Testing complete (time limit)
+Statistics:
+  Queries sent:         925585
+  Queries completed:    873260 (94.35%)
+  Queries lost:         52325 (5.65%)
+  Response codes:       NOERROR 436616 (50.00%), NXDOMAIN 436644 (50.00%)
+  Average packet size:  request 54, response 126
+  Run time (s):         30.007162
+  Queries per second:   29101.719116
+  Average Latency (s):  0.007697 (min 0.000164, max 0.192374)
+  Latency StdDev (s):   0.011933

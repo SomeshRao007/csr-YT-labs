@@ -1,0 +1,20 @@
+## kube-controller-manager attempt 7
+E1227 12:56:47.104905       1 leaderelection.go:815] "Failed to update lease" err="Put \"https://10.50.1.10:6443/apis/coordination.k8s.io/v1/namespaces/kube-system/leases/kube-controller-manager?timeout=5s\": context deadline exceeded" lock="kube-system/kube-controller-manager"
+I1227 12:56:47.105029       1 leaderelection.go:407] "Failed to renew lease" lock="kube-system/kube-controller-manager" err="context deadline exceeded"
+E1227 12:56:47.105279       1 controllermanager.go:441] "leaderelection lost/stopped"
+## kube-scheduler attempt 5
+E1227 12:49:52.034198       1 leaderelection.go:779] "Error retrieving lease lock" err="Get \"https://10.50.1.10:6443/apis/coordination.k8s.io/v1/namespaces/kube-system/leases/kube-scheduler?timeout=5s\": dial tcp 10.50.1.10:6443: connect: connection refused" lock="kube-system/kube-scheduler"
+E1227 12:49:54.035294       1 leaderelection.go:779] "Error retrieving lease lock" err="Get \"https://10.50.1.10:6443/apis/coordination.k8s.io/v1/namespaces/kube-system/leases/kube-scheduler?timeout=5s\": dial tcp 10.50.1.10:6443: connect: connection refused" lock="kube-system/kube-scheduler"
+E1227 12:49:56.035150       1 leaderelection.go:779] "Error retrieving lease lock" err="Get \"https://10.50.1.10:6443/apis/coordination.k8s.io/v1/namespaces/kube-system/leases/kube-scheduler?timeout=5s\": dial tcp 10.50.1.10:6443: connect: connection refused" lock="kube-system/kube-scheduler"
+E1227 12:49:58.034515       1 leaderelection.go:779] "Error retrieving lease lock" err="Get \"https://10.50.1.10:6443/apis/coordination.k8s.io/v1/namespaces/kube-system/leases/kube-scheduler?timeout=5s\": dial tcp 10.50.1.10:6443: connect: connection refused" lock="kube-system/kube-scheduler"
+E1227 12:50:00.034349       1 leaderelection.go:779] "Error retrieving lease lock" err="Get \"https://10.50.1.10:6443/apis/coordination.k8s.io/v1/namespaces/kube-system/leases/kube-scheduler?timeout=5s\": dial tcp 10.50.1.10:6443: connect: connection refused" lock="kube-system/kube-scheduler"
+E1227 12:50:02.034680       1 leaderelection.go:779] "Error retrieving lease lock" err="context deadline exceeded" lock="kube-system/kube-scheduler"
+I1227 12:50:02.034713       1 leaderelection.go:407] "Failed to renew lease" lock="kube-system/kube-scheduler" err="context deadline exceeded"
+E1227 12:50:02.035102       1 leaderelection.go:633] "error retrieving resource lock" err="Get \"https://10.50.1.10:6443/apis/coordination.k8s.io/v1/namespaces/kube-system/leases/kube-scheduler?timeout=5s\": dial tcp 10.50.1.10:6443: connect: connection refused" lock="kube-system/kube-scheduler"
+I1227 12:50:02.035368       1 tlsconfig.go:258] "Shutting down DynamicServingCertificateController"
+I1227 12:50:02.035455       1 configmap_cafile_content.go:226] "Shutting down controller" name="client-ca::kube-system::extension-apiserver-authentication::requestheader-client-ca-file"
+I1227 12:50:02.035506       1 configmap_cafile_content.go:226] "Shutting down controller" name="client-ca::kube-system::extension-apiserver-authentication::client-ca-file"
+I1227 12:50:02.035525       1 requestheader_controller.go:194] Shutting down RequestHeaderAuthRequestController
+E1227 12:50:02.035508       1 event.go:374] "Unable to write event (may retry after sleeping)" err="Post \"https://10.50.1.10:6443/api/v1/namespaces/kube-system/events\": dial tcp 10.50.1.10:6443: connect: connection refused" event="&Event{ObjectMeta:{kube-scheduler.18f51d4384f63766  kube-system    0 0001-01-01 00:00:00 +0000 UTC <nil> <nil> map[] map[] [] [] []},InvolvedObject:ObjectReference{Kin
+I1227 12:50:02.035680       1 server.go:285] "[graceful-termination] secure server is exiting"
+E1227 12:50:02.035687       1 server.go:343] "Leaderelection lost"

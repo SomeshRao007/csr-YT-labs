@@ -1,0 +1,6 @@
+time,event
+2026-12-27T13:28:02Z,API server gone
+2026-12-27T13:30:32Z,CoreDNS containers restarted on both workers
+2026-12-27T13:31:48Z,recording ends
+2026-12-27T13:31:55Z,API server ready again after 7s
+2026-12-27T13:33:21Z,DNS answers again

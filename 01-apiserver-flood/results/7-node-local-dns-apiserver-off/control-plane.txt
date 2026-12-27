@@ -1,0 +1,19 @@
+container,attempt,state,exit_code,reason,created,finished
+etcd,0,CONTAINER_RUNNING,0,,2026-12-27T12:17:19,0001-01-01T00:00:00
+kube-apiserver,0,CONTAINER_RUNNING,0,,2026-12-27T13:41:41,0001-01-01T00:00:00
+kube-controller-manager,12,CONTAINER_EXITED,1,Error,2026-12-27T13:35:58,2026-12-27T13:40:01
+kube-controller-manager,13,CONTAINER_RUNNING,0,,2026-12-27T13:40:24,0001-01-01T00:00:00
+kube-scheduler,8,CONTAINER_EXITED,1,Error,2026-12-27T13:35:58,2026-12-27T13:40:01
+kube-scheduler,9,CONTAINER_RUNNING,0,,2026-12-27T13:40:23,0001-01-01T00:00:00
+# kernel OOM kills
+2026-12-27T12:41:27+00:00 kernel: kube-apiserver invoked oom-killer: gfp_mask=0xcc0(GFP_KERNEL), order=0, oom_score_adj=-997
+2026-12-27T12:41:27+00:00 kernel: oom-kill:constraint=CONSTRAINT_MEMCG,nodemask=(null),cpuset=cri-containerd-5764508c9a287ae75f8e12b9b06f0f714f382fa61186d03813ba555e454f63ae.scope,mems_allowed=0,oom_memcg=/kubepods.slice
+2026-12-27T12:41:27+00:00 kernel: Memory cgroup out of memory: Killed process 68784 (kube-apiserver) total-vm:3495296kB, anon-rss:2090384kB, file-rss:80720kB, shmem-rss:0kB, UID:0 pgtables:4408kB oom_score_adj:-997
+2026-12-27T12:41:27+00:00 kernel: Memory cgroup out of memory: Killed process 68799 (kube-apiserver) total-vm:3495296kB, anon-rss:2090384kB, file-rss:80720kB, shmem-rss:0kB, UID:0 pgtables:4408kB oom_score_adj:-997
+2026-12-27T12:43:04+00:00 kernel: kube-apiserver invoked oom-killer: gfp_mask=0xcc0(GFP_KERNEL), order=0, oom_score_adj=-997
+2026-12-27T12:43:04+00:00 kernel: oom-kill:constraint=CONSTRAINT_MEMCG,nodemask=(null),cpuset=cri-containerd-960f5197efa0b6349095d00e9c39bd8b892d4d807f37dd9302f101351c7a613e.scope,mems_allowed=0,oom_memcg=/kubepods.slice
+2026-12-27T12:43:04+00:00 kernel: Memory cgroup out of memory: Killed process 71152 (kube-apiserver) total-vm:3625808kB, anon-rss:2089620kB, file-rss:80992kB, shmem-rss:0kB, UID:0 pgtables:4764kB oom_score_adj:-997
+2026-12-27T12:43:04+00:00 kernel: Memory cgroup out of memory: Killed process 71152 (kube-apiserver) total-vm:3625808kB, anon-rss:2089620kB, file-rss:80992kB, shmem-rss:0kB, UID:0 pgtables:4764kB oom_score_adj:-997
+2026-12-27T13:42:58Z
+ 13:42:58 up  1:26,  2 users,  load average: 4.05, 2.44, 3.04
+Mem:           15615        4508        8054           4        3391       11106

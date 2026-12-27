@@ -1,0 +1,18 @@
+container,attempt,state,exit_code,reason,created,finished
+etcd,0,CONTAINER_RUNNING,0,,2026-12-27T12:17:19,0001-01-01T00:00:00
+kube-apiserver,0,CONTAINER_RUNNING,0,,2026-12-27T12:50:27,0001-01-01T00:00:00
+kube-controller-manager,7,CONTAINER_EXITED,1,Error,2026-12-27T12:55:08,2026-12-27T12:56:47
+kube-scheduler,5,CONTAINER_EXITED,1,Error,2026-12-27T12:44:45,2026-12-27T12:50:02
+kube-scheduler,6,CONTAINER_RUNNING,0,,2026-12-27T12:52:47,0001-01-01T00:00:00
+# kernel OOM kills
+2026-12-27T12:41:27+00:00 kernel: kube-apiserver invoked oom-killer: gfp_mask=0xcc0(GFP_KERNEL), order=0, oom_score_adj=-997
+2026-12-27T12:41:27+00:00 kernel: oom-kill:constraint=CONSTRAINT_MEMCG,nodemask=(null),cpuset=cri-containerd-5764508c9a287ae75f8e12b9b06f0f714f382fa61186d03813ba555e454f63ae.scope,mems_allowed=0,oom_memcg=/kubepods.slice
+2026-12-27T12:41:27+00:00 kernel: Memory cgroup out of memory: Killed process 68784 (kube-apiserver) total-vm:3495296kB, anon-rss:2090384kB, file-rss:80720kB, shmem-rss:0kB, UID:0 pgtables:4408kB oom_score_adj:-997
+2026-12-27T12:41:27+00:00 kernel: Memory cgroup out of memory: Killed process 68799 (kube-apiserver) total-vm:3495296kB, anon-rss:2090384kB, file-rss:80720kB, shmem-rss:0kB, UID:0 pgtables:4408kB oom_score_adj:-997
+2026-12-27T12:43:04+00:00 kernel: kube-apiserver invoked oom-killer: gfp_mask=0xcc0(GFP_KERNEL), order=0, oom_score_adj=-997
+2026-12-27T12:43:04+00:00 kernel: oom-kill:constraint=CONSTRAINT_MEMCG,nodemask=(null),cpuset=cri-containerd-960f5197efa0b6349095d00e9c39bd8b892d4d807f37dd9302f101351c7a613e.scope,mems_allowed=0,oom_memcg=/kubepods.slice
+2026-12-27T12:43:04+00:00 kernel: Memory cgroup out of memory: Killed process 71152 (kube-apiserver) total-vm:3625808kB, anon-rss:2089620kB, file-rss:80992kB, shmem-rss:0kB, UID:0 pgtables:4764kB oom_score_adj:-997
+2026-12-27T12:43:04+00:00 kernel: Memory cgroup out of memory: Killed process 71152 (kube-apiserver) total-vm:3625808kB, anon-rss:2089620kB, file-rss:80992kB, shmem-rss:0kB, UID:0 pgtables:4764kB oom_score_adj:-997
+2026-12-27T13:01:04Z
+ 13:01:04 up 44 min,  2 users,  load average: 4.11, 6.17, 6.08
+Mem:           15615        9133        3574           4        3243        6482

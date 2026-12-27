@@ -1,0 +1,20 @@
+# nodes by status
+      4 Ready
+   1000 Ready,SchedulingDisabled
+# fake pods by readiness
+# real pods
+default demo-app-586dc79c6b-rbztv 1/1 Running 0
+kube-system coredns-6577d644b4-84svk 1/1 Running 0
+kube-system coredns-6577d644b4-skpm8 1/1 Running 0
+kube-system etcd-control-plane 1/1 Running 0
+kube-system kube-apiserver-control-plane 0/1 Running 1
+kube-system kube-controller-manager-control-plane 0/1 CrashLoopBackOff 9
+kube-system kube-proxy-4td4l 1/1 Running 0
+kube-system kube-proxy-h4zxv 1/1 Running 0
+kube-system kube-proxy-s6vbv 1/1 Running 0
+kube-system kube-proxy-t2dxl 1/1 Running 0
+kube-system kube-scheduler-control-plane 1/1 Running 6
+kube-system kwok-controller-744d46977b-mzpnt 1/1 Running 0
+telemetry telemetry-agent-78njf 1/1 Running 0
+telemetry telemetry-agent-cx7qd 1/1 Running 0
+telemetry telemetry-agent-zlh62 1/1 Running 0
