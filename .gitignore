@@ -21,3 +21,6 @@ backend.hcl
 
 # Local Claude notes and settings
 .claude/
+
+# Raw terminal recordings, private until checked
+recordings/

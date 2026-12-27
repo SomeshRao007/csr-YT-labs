@@ -55,7 +55,7 @@ resource "aws_vpc_security_group_ingress_rule" "internal" {
   to_port                      = each.value.port
 }
 
-# Phase 4 removes this rule to cut off the flood.
+# probes/recover.sh removes this rule. Connections that are already open survive that.
 resource "aws_vpc_security_group_ingress_rule" "workers_to_apiserver" {
   description                  = "workers_to_apiserver"
   security_group_id            = local.sg_control_plane

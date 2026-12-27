@@ -22,11 +22,17 @@ EOF
 apt-get update
 apt-get install -y prometheus prometheus-node-exporter dnsperf kubectl grafana=13.4.1
 
+cat > /etc/prometheus/rules.yml <<'EOF'
+${rules}
+EOF
+
 # Prometheus starts without the certificate files and skips the apiserver job until the reload below.
 cat > /etc/prometheus/prometheus.yml <<'EOF'
 global:
   scrape_interval: 5s
   scrape_timeout: 5s
+  evaluation_interval: 5s
+rule_files: [rules.yml]
 scrape_configs:
   - job_name: node
     static_configs:

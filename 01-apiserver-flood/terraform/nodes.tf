@@ -26,6 +26,7 @@ locals {
       worker_ips           = local.worker_ips
       coredns_ips          = slice(local.worker_ips, 0, 2)
       dashboard            = file("${local.bootstrap}/dashboard.json")
+      rules                = file("${local.bootstrap}/rules.yml")
     })
   }
 
