@@ -1,0 +1,18 @@
+# nodes by status
+      4 Ready
+   1000 Ready,SchedulingDisabled
+# fake pods by readiness
+  50000 1/1 Running
+# real pods
+default demo-app-586dc79c6b-ww6hk 1/1 Running 0
+kube-system coredns-6577d644b4-8fwbc 1/1 Running 0
+kube-system coredns-6577d644b4-xgl4j 1/1 Running 0
+kube-system etcd-control-plane 1/1 Running 0
+kube-system kube-apiserver-control-plane 1/1 Running 1
+kube-system kube-controller-manager-control-plane 1/1 Running 6
+kube-system kube-proxy-2gldv 1/1 Running 0
+kube-system kube-proxy-bg7s9 1/1 Running 0
+kube-system kube-proxy-qfgdw 1/1 Running 0
+kube-system kube-proxy-qwqdt 1/1 Running 0
+kube-system kube-scheduler-control-plane 1/1 Running 3
+kube-system kwok-controller-744d46977b-6wjcz 1/1 Running 0

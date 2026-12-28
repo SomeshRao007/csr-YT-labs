@@ -1,0 +1,17 @@
+## kube-controller-manager attempt 2
+E1227 12:26:38.490993       1 leaderelection.go:779] "Error retrieving lease lock" err="Get \"https://10.50.1.10:6443/apis/coordination.k8s.io/v1/namespaces/kube-system/leases/kube-controller-manager?timeout=5s\": context deadline exceeded" lock="kube-system/kube-controller-manager"
+I1227 12:26:38.491047       1 leaderelection.go:407] "Failed to renew lease" lock="kube-system/kube-controller-manager" err="context deadline exceeded"
+E1227 12:26:38.491270       1 controllermanager.go:441] "leaderelection lost/stopped"
+## kube-scheduler attempt 1
+E1227 12:24:31.364675       1 options.go:205] The manifest file is empty, ignoring.
+I1227 12:24:53.060173       1 leaderelection.go:360] "Attempting to acquire leader lease..." lock="kube-system/kube-scheduler"
+E1227 12:25:08.205623       1 leaderelection.go:779] "Error retrieving lease lock" err="Get \"https://10.50.1.10:6443/apis/coordination.k8s.io/v1/namespaces/kube-system/leases/kube-scheduler?timeout=5s\": context deadline exceeded" lock="kube-system/kube-scheduler"
+I1227 12:25:15.552023       1 leaderelection.go:375] "Successfully acquired lease" lock="kube-system/kube-scheduler"
+E1227 12:26:38.490200       1 leaderelection.go:779] "Error retrieving lease lock" err="Get \"https://10.50.1.10:6443/apis/coordination.k8s.io/v1/namespaces/kube-system/leases/kube-scheduler?timeout=5s\": net/http: request canceled (Client.Timeout exceeded while awaiting headers)" lock="kube-system/kube-scheduler"
+I1227 12:26:38.490438       1 leaderelection.go:407] "Failed to renew lease" lock="kube-system/kube-scheduler" err="context deadline exceeded"
+I1227 12:26:40.839229       1 tlsconfig.go:258] "Shutting down DynamicServingCertificateController"
+I1227 12:26:40.839611       1 configmap_cafile_content.go:226] "Shutting down controller" name="client-ca::kube-system::extension-apiserver-authentication::requestheader-client-ca-file"
+I1227 12:26:40.839650       1 requestheader_controller.go:194] Shutting down RequestHeaderAuthRequestController
+I1227 12:26:40.839667       1 configmap_cafile_content.go:226] "Shutting down controller" name="client-ca::kube-system::extension-apiserver-authentication::client-ca-file"
+I1227 12:26:40.840362       1 server.go:285] "[graceful-termination] secure server is exiting"
+E1227 12:26:40.840370       1 server.go:343] "Leaderelection lost"

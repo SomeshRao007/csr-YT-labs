@@ -1,0 +1,64 @@
+# The mistake: kubectl apply -f flowschemas.yaml -l flood=exempt
+# The fix:     kubectl apply -f flowschemas.yaml -l flood=cap
+apiVersion: flowcontrol.apiserver.k8s.io/v1
+kind: FlowSchema
+metadata:
+  name: telemetry-agent-exempt
+  labels:
+    flood: exempt
+spec:
+  # The lowest number wins. The built-in service-accounts schema has 9000.
+  matchingPrecedence: 500
+  priorityLevelConfiguration:
+    name: exempt
+  rules:
+    - subjects:
+        - kind: ServiceAccount
+          serviceAccount:
+            name: telemetry-agent
+            namespace: telemetry
+      resourceRules:
+        - apiGroups: ["*"]
+          resources: ["*"]
+          verbs: ["*"]
+          namespaces: ["*"]
+          clusterScope: true
+---
+apiVersion: flowcontrol.apiserver.k8s.io/v1
+kind: FlowSchema
+metadata:
+  name: telemetry-agent-cap
+  labels:
+    flood: cap
+spec:
+  # Wins even if the exempt schema is still there
+  matchingPrecedence: 400
+  priorityLevelConfiguration:
+    name: telemetry-agent-cap
+  rules:
+    - subjects:
+        - kind: ServiceAccount
+          serviceAccount:
+            name: telemetry-agent
+            namespace: telemetry
+      resourceRules:
+        - apiGroups: ["*"]
+          resources: ["*"]
+          verbs: ["*"]
+          namespaces: ["*"]
+          clusterScope: true
+---
+apiVersion: flowcontrol.apiserver.k8s.io/v1
+kind: PriorityLevelConfiguration
+metadata:
+  name: telemetry-agent-cap
+  labels:
+    flood: cap
+spec:
+  type: Limited
+  limited:
+    nominalConcurrencyShares: 1
+    lendablePercent: 0
+    borrowingLimitPercent: 0
+    limitResponse:
+      type: Reject

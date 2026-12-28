@@ -1,0 +1,89 @@
+# w1
+2026/12/27 12:42:34 start mode=all-pods callers=100 interval=1s
+2026/12/27 12:42:44 requests=0 avg_ms=0 read_mb=0.00
+2026/12/27 12:42:54 requests=94 200=37 429=57 avg_ms=16615 read_mb=87.67
+2026/12/27 12:43:04 requests=11 200=7 429=4 avg_ms=20682 read_mb=16.55
+2026/12/27 12:43:14 requests=1000 error=1000 avg_ms=1131 read_mb=1.99 last_error="Get \"https://10.96.0.1:443/api/v1/pods\": dial tcp 10.96.0.1:443: connect: connection refused"
+2026/12/27 12:43:24 requests=399 429=99 error=300 avg_ms=362 read_mb=0.00 last_error="Get \"https://10.96.0.1:443/api/v1/pods\": dial tcp 10.96.0.1:443: connect: connection refused"
+2026/12/27 12:43:34 requests=1 200=1 avg_ms=7833 read_mb=2.36
+2026/12/27 12:43:44 requests=100 200=1 429=99 avg_ms=17386 read_mb=2.38
+2026/12/27 12:43:54 requests=78 200=12 429=66 avg_ms=15181 read_mb=28.42
+2026/12/27 12:44:04 requests=24 200=23 429=1 avg_ms=17798 read_mb=54.53
+2026/12/27 12:44:14 requests=83 200=28 429=55 avg_ms=15347 read_mb=66.49
+2026/12/27 12:44:24 requests=26 200=18 429=8 avg_ms=16262 read_mb=42.82
+2026/12/27 12:44:34 requests=93 200=22 429=71 avg_ms=15464 read_mb=52.20
+2026/12/27 12:44:44 requests=41 200=19 429=22 avg_ms=13503 read_mb=45.08
+2026/12/27 12:44:54 requests=70 200=19 429=51 avg_ms=15165 read_mb=45.08
+2026/12/27 12:45:04 requests=79 200=25 429=54 avg_ms=15415 read_mb=59.32
+2026/12/27 12:45:14 requests=50 200=24 429=26 avg_ms=13760 read_mb=56.94
+2026/12/27 12:45:24 requests=65 200=17 429=48 avg_ms=15203 read_mb=40.31
+2026/12/27 12:45:34 requests=62 200=23 429=39 avg_ms=15589 read_mb=54.58
+2026/12/27 12:45:44 requests=58 200=19 429=39 avg_ms=15365 read_mb=45.08
+2026/12/27 12:45:54 requests=71 200=23 429=48 avg_ms=15144 read_mb=54.57
+# w2
+2026/12/27 12:40:40 start mode=all-pods callers=100 interval=1s
+2026/12/27 12:40:50 requests=0 avg_ms=0 read_mb=0.00
+2026/12/27 12:41:00 requests=0 avg_ms=0 read_mb=0.00
+2026/12/27 12:41:10 requests=0 avg_ms=0 read_mb=0.00
+2026/12/27 12:41:20 requests=0 avg_ms=0 read_mb=0.00
+2026/12/27 12:41:30 requests=200 200=5 403=99 error=96 avg_ms=24074 read_mb=18.77 last_error="Get \"https://10.96.0.1:443/api/v1/pods\": unexpected EOF"
+2026/12/27 12:41:40 requests=0 avg_ms=0 read_mb=0.00
+2026/12/27 12:41:50 requests=102 200=25 429=77 avg_ms=14922 read_mb=59.33
+2026/12/27 12:42:00 requests=33 200=29 429=4 avg_ms=9654 read_mb=68.70
+2026/12/27 12:42:10 requests=80 200=28 429=52 avg_ms=15355 read_mb=66.25
+2026/12/27 12:42:20 requests=64 200=24 429=40 avg_ms=14550 read_mb=56.76
+2026/12/27 12:42:30 requests=61 200=31 429=30 avg_ms=15080 read_mb=73.44
+2026/12/27 12:42:40 requests=58 200=28 429=30 avg_ms=14863 read_mb=66.49
+2026/12/27 12:42:50 requests=63 200=28 429=35 avg_ms=14831 read_mb=66.54
+2026/12/27 12:43:00 requests=62 200=16 429=46 avg_ms=16126 read_mb=37.89
+2026/12/27 12:43:10 requests=720 200=13 429=10 error=697 avg_ms=1554 read_mb=35.90 last_error="Get \"https://10.96.0.1:443/api/v1/pods\": dial tcp 10.96.0.1:443: connect: connection refused"
+2026/12/27 12:43:20 requests=658 403=55 error=603 avg_ms=84 read_mb=0.02 last_error="Get \"https://10.96.0.1:443/api/v1/pods\": dial tcp 10.96.0.1:443: connect: connection refused"
+2026/12/27 12:43:30 requests=42 200=42 avg_ms=9104 read_mb=99.25
+2026/12/27 12:43:40 requests=63 200=42 429=21 avg_ms=15689 read_mb=99.62
+2026/12/27 12:43:50 requests=66 200=29 429=37 avg_ms=13956 read_mb=68.78
+2026/12/27 12:44:00 requests=56 200=9 429=47 avg_ms=15371 read_mb=21.36
+2026/12/27 12:44:10 requests=62 200=24 429=38 avg_ms=15961 read_mb=56.98
+2026/12/27 12:44:20 requests=65 200=15 429=50 avg_ms=15668 read_mb=35.58
+2026/12/27 12:44:30 requests=51 200=23 429=28 avg_ms=16006 read_mb=54.57
+2026/12/27 12:44:40 requests=75 200=24 429=51 avg_ms=15183 read_mb=56.94
+2026/12/27 12:44:50 requests=48 200=18 429=30 avg_ms=14891 read_mb=42.71
+2026/12/27 12:45:00 requests=66 200=24 429=42 avg_ms=16361 read_mb=56.94
+2026/12/27 12:45:10 requests=60 200=16 429=44 avg_ms=14028 read_mb=37.96
+2026/12/27 12:45:20 requests=67 200=20 429=47 avg_ms=14966 read_mb=47.42
+2026/12/27 12:45:30 requests=61 200=18 429=43 avg_ms=15434 read_mb=42.71
+2026/12/27 12:45:40 requests=59 200=16 429=43 avg_ms=15930 read_mb=37.97
+2026/12/27 12:45:50 requests=58 200=16 429=42 avg_ms=15541 read_mb=37.96
+2026/12/27 12:46:00 requests=65 200=27 429=38 avg_ms=15385 read_mb=64.01
+# w3
+2026/12/27 12:40:46 start mode=all-pods callers=100 interval=1s
+2026/12/27 12:40:56 requests=0 avg_ms=0 read_mb=0.00
+2026/12/27 12:41:06 requests=0 avg_ms=0 read_mb=0.00
+2026/12/27 12:41:16 requests=49 200=49 avg_ms=24403 read_mb=116.46
+2026/12/27 12:41:26 requests=69 200=62 429=7 avg_ms=28580 read_mb=147.33
+2026/12/27 12:41:36 requests=177 200=17 403=63 error=97 avg_ms=5188 read_mb=62.29 last_error="Get \"https://10.96.0.1:443/api/v1/pods\": read tcp 10.244.97.199:59560->10.96.0.1:443: read: connection reset by peer"
+2026/12/27 12:41:46 requests=84 200=33 429=51 avg_ms=13975 read_mb=78.32
+2026/12/27 12:41:56 requests=43 200=24 429=19 avg_ms=12664 read_mb=57.02
+2026/12/27 12:42:06 requests=74 200=27 429=47 avg_ms=15137 read_mb=64.02
+2026/12/27 12:42:16 requests=47 200=34 429=13 avg_ms=13588 read_mb=80.20
+2026/12/27 12:42:26 requests=81 200=34 429=47 avg_ms=14725 read_mb=80.50
+2026/12/27 12:42:36 requests=53 200=32 429=21 avg_ms=14921 read_mb=75.92
+2026/12/27 12:42:46 requests=73 200=21 429=52 avg_ms=14573 read_mb=49.88
+2026/12/27 12:42:56 requests=43 200=17 429=26 avg_ms=15593 read_mb=40.27
+2026/12/27 12:43:06 requests=352 200=24 429=29 error=299 avg_ms=4610 read_mb=62.01 last_error="Get \"https://10.96.0.1:443/api/v1/pods\": dial tcp 10.96.0.1:443: connect: connection refused"
+2026/12/27 12:43:16 requests=1000 error=1000 avg_ms=2 read_mb=0.00 last_error="Get \"https://10.96.0.1:443/api/v1/pods\": dial tcp 10.96.0.1:443: connect: connection refused"
+2026/12/27 12:43:26 requests=93 200=4 403=9 429=79 error=1 avg_ms=1606 read_mb=9.46 last_error="Get \"https://10.96.0.1:443/api/v1/pods\": dial tcp 10.96.0.1:443: connect: connection refused"
+2026/12/27 12:43:36 requests=80 200=17 429=63 avg_ms=15775 read_mb=40.26
+2026/12/27 12:43:46 requests=37 200=25 429=12 avg_ms=15426 read_mb=59.34
+2026/12/27 12:43:56 requests=71 200=27 429=44 avg_ms=15068 read_mb=63.97
+2026/12/27 12:44:06 requests=46 200=23 429=23 avg_ms=15251 read_mb=54.63
+2026/12/27 12:44:16 requests=70 200=24 429=46 avg_ms=16067 read_mb=57.02
+2026/12/27 12:44:26 requests=50 200=21 429=29 avg_ms=15986 read_mb=49.82
+2026/12/27 12:44:36 requests=73 200=22 429=51 avg_ms=14536 read_mb=52.20
+2026/12/27 12:44:46 requests=62 200=21 429=41 avg_ms=14923 read_mb=49.83
+2026/12/27 12:44:56 requests=61 200=23 429=38 avg_ms=15632 read_mb=54.57
+2026/12/27 12:45:06 requests=60 200=20 429=40 avg_ms=15473 read_mb=47.45
+2026/12/27 12:45:16 requests=61 200=19 429=42 avg_ms=14645 read_mb=45.07
+2026/12/27 12:45:26 requests=62 200=23 429=39 avg_ms=14942 read_mb=54.51
+2026/12/27 12:45:36 requests=65 200=23 429=42 avg_ms=16018 read_mb=54.58
+2026/12/27 12:45:46 requests=58 200=24 429=34 avg_ms=15160 read_mb=56.95
+2026/12/27 12:45:56 requests=62 200=21 429=41 avg_ms=15212 read_mb=49.81

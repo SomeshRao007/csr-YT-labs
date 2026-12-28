@@ -1,0 +1,5 @@
+probe      samples  failed       %  p50_ms  p99_ms  max_ms  longest_s
+kubectl         41       0    0.00    3013    3773    3773          0
+http            41       0    0.00       9      13      13          0
+schedule         7       0    0.00    3457    4162    4162          0
+dns           1012       0    0.00       1       1       2          0

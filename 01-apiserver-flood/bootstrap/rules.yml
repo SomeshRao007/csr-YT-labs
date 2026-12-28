@@ -1,0 +1,12 @@
+groups:
+  - name: rollout
+    rules:
+      - alert: ApiServerOverloaded
+        # A control plane that stops answering Prometheus counts too
+        expr: |
+          max by (node) (
+            up{node="control-plane"} == 0
+            or
+            1 - avg by (node) (rate(node_cpu_seconds_total{node="control-plane", mode="idle"}[30s])) > 0.9
+          )
+        for: 30s

@@ -1,0 +1,18 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - https://github.com/kubernetes-sigs/kwok/releases/download/v0.8.0/kwok.yaml
+patches:
+  - target:
+      kind: Deployment
+      name: kwok-controller
+    patch: |
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: kwok-controller
+      spec:
+        template:
+          spec:
+            nodeSelector:
+              kubernetes.io/hostname: worker-3

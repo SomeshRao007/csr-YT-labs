@@ -1,0 +1,7 @@
+method,start,accepted_s,flood_off_s,kubectl_ok_s,components_ok_s
+admin,2026-12-27T15:42:28Z,5,360,359,376
+super-admin,2026-12-27T15:53:18Z,15,26,27,26
+delete-pods,2026-12-27T15:58:41Z,17,17,16,18
+revoke,2026-12-27T16:03:45Z,4,8,24,18
+cut-off-host,2026-12-27T16:08:56Z,27,32,1,33
+cut-off-aws,2026-12-27T16:13:51Z,149,149,148,150

@@ -1,0 +1,9 @@
+container,attempt,state,exit_code,reason,created,finished
+etcd,0,CONTAINER_RUNNING,0,,2026-12-27T12:17:19,0001-01-01T00:00:00
+kube-apiserver,0,CONTAINER_RUNNING,0,,2026-12-27T12:17:19,0001-01-01T00:00:00
+kube-controller-manager,0,CONTAINER_RUNNING,0,,2026-12-27T12:17:19,0001-01-01T00:00:00
+kube-scheduler,0,CONTAINER_RUNNING,0,,2026-12-27T12:17:19,0001-01-01T00:00:00
+# kernel OOM kills
+2026-12-27T12:23:24Z
+ 12:23:24 up 6 min,  2 users,  load average: 5.30, 4.97, 2.50
+Mem:           15615        4180        7717           4        4063       11434

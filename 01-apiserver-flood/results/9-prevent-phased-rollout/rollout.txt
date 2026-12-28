@@ -1,0 +1,22 @@
+somesh:~/.../01-apiserver-flood$ # The bad agent again, but one node at a time
+somesh:~/.../01-apiserver-flood$ probes/rollout.sh mon
+namespace/telemetry unchanged
+serviceaccount/telemetry-agent unchanged
+clusterrole.rbac.authorization.k8s.io/telemetry-agent unchanged
+clusterrolebinding.rbac.authorization.k8s.io/telemetry-agent unchanged
+daemonset.apps/telemetry-agent created
+16:34:10 starting on worker-1
+node/worker-1 labeled
+16:35:11 stopping, rolling back
+node/worker-1 unlabeled
+pod "telemetry-agent-4s88h" deleted from telemetry namespace
+16:35:14 the agent is gone from every node
+somesh:~/.../01-apiserver-flood$ kubectl -n telemetry get pods
+No resources found in telemetry namespace.
+somesh:~/.../01-apiserver-flood$ time kubectl get node worker-1
+NAME       STATUS   ROLES    AGE   VERSION
+worker-1   Ready    <none>   79m   v1.38.0
+
+real    0m0.090s
+user    0m0.041s
+sys     0m0.027s

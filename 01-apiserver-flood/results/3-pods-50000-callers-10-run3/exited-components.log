@@ -1,0 +1,42 @@
+## kube-controller-manager attempt 9
+E1227 13:09:58.391457       1 daemon_controller.go:414] "Unhandled Error" err="telemetry/telemetry-agent failed with : read version: 228287 is not as new as written version: 228296 for group resource daemonsets.apps" logger="UnhandledError"
+E1227 13:10:03.139428       1 daemon_controller.go:414] "Unhandled Error" err="telemetry/telemetry-agent failed with : read version: 228328 is not as new as written version: 228350 for group resource daemonsets.apps" logger="UnhandledError"
+E1227 13:10:03.145418       1 daemon_controller.go:414] "Unhandled Error" err="telemetry/telemetry-agent failed with : read version: 228328 is not as new as written version: 228350 for group resource daemonsets.apps" logger="UnhandledError"
+E1227 13:10:03.155823       1 daemon_controller.go:414] "Unhandled Error" err="telemetry/telemetry-agent failed with : read version: 228328 is not as new as written version: 228350 for group resource daemonsets.apps" logger="UnhandledError"
+E1227 13:10:05.365108       1 daemon_controller.go:414] "Unhandled Error" err="telemetry/telemetry-agent failed with : read version: 228350 is not as new as written version: 228355 for group resource daemonsets.apps" logger="UnhandledError"
+E1227 13:12:05.491618       1 node_lifecycle_controller.go:1041] "Error updating node" err="Operation cannot be fulfilled on nodes \"fake-0108\": the object has been modified; please apply your changes to the latest version and try again" node="fake-0108"
+E1227 13:12:49.734112       1 leaderelection.go:815] "Failed to update lease" err="Put \"https://10.50.1.10:6443/apis/coordination.k8s.io/v1/namespaces/kube-system/leases/kube-controller-manager?timeout=5s\": context deadline exceeded" lock="kube-system/kube-controller-manager"
+I1227 13:12:49.734156       1 leaderelection.go:407] "Failed to renew lease" lock="kube-system/kube-controller-manager" err="context deadline exceeded"
+E1227 13:12:49.734374       1 controllermanager.go:441] "leaderelection lost/stopped"
+## kube-apiserver attempt 0
+E1227 13:02:46.554385       1 timeout.go:140] "Post-timeout activity" logger="UnhandledError" timeElapsed="1.293015663s" method="GET" path="/metrics" result=null
+E1227 13:02:48.189963       1 writers.go:137] "Unhandled Error" err="apiserver was unable to write a application/vnd.kubernetes.protobuf response: http: Handler timeout" logger="UnhandledError"
+E1227 13:02:48.190003       1 status.go:71] "Unhandled Error" err="apiserver received an error that is not an metav1.Status: &errors.errorString{s:\"http: Handler timeout\"}: http: Handler timeout" logger="UnhandledError"
+E1227 13:02:48.190153       1 finisher.go:175] "Unhandled Error" err="FinishRequest: post-timeout activity - time-elapsed: 130.883µs, panicked: false, err: tiers.crd.projectcalico.org \"kube-baseline\" already exists, panic-reason: <nil>" logger="UnhandledError"
+E1227 13:02:48.196329       1 writers.go:151] "Unhandled Error" err="apiserver was unable to write a fallback application/vnd.kubernetes.protobuf response: http: Handler timeout" logger="UnhandledError"
+E1227 13:02:48.196444       1 timeout.go:140] "Post-timeout activity" logger="UnhandledError" timeElapsed="1.689631ms" method="POST" path="/apis/crd.projectcalico.org/v1/tiers" result=null
+I1227 13:02:55.087306       1 peer_endpoint_lease.go:175] Shutting down peer endpoint lease reconciler
+E1227 13:02:55.276239       1 writers.go:137] "Unhandled Error" err="apiserver was unable to write a application/json response: write tcp 10.50.1.10:6443->10.50.1.10:57970: write: broken pipe" logger="UnhandledError"
+E1227 13:02:55.276554       1 status.go:71] "Unhandled Error" err="apiserver received an error that is not an metav1.Status: &tls.permanentError{err:(*net.OpError)(0xdf607f50be0)}: write tcp 10.50.1.10:6443->10.50.1.10:57970: write: broken pipe" logger="UnhandledError"
+E1227 13:02:55.276768       1 wrap.go:53] "Timeout or abort while handling" logger="UnhandledError" method="DELETE" URI="/api/v1/namespaces/default/pods/schedule-probe-1798376465664" auditID="f1c3b824-cef6-4832-b9f7-ae1305583848"
+E1227 13:02:55.279997       1 writers.go:151] "Unhandled Error" err="apiserver was unable to write a fallback application/json response: http: Handler timeout" logger="UnhandledError"
+E1227 13:02:55.280264       1 timeout.go:140] "Post-timeout activity" logger="UnhandledError" timeElapsed="3.329883ms" method="DELETE" path="/api/v1/namespaces/default/pods/schedule-probe-1798376465664" result=null
+E1227 13:02:55.294169       1 timeout.go:140] "Post-timeout activity" logger="UnhandledError" timeElapsed="4.635836346s" method="GET" path="/metrics" result=null
+E1227 13:02:56.469966       1 timeout.go:140] "Post-timeout activity" logger="UnhandledError" timeElapsed="1.256519325s" method="GET" path="/metrics" result=null
+I1227 13:02:58.496590       1 controller.go:141] "Cleaning up lease on exit" lease="kube-system/apiserver-6vzvajxlkf7lcarzgdc4jnyaru"
+## kube-scheduler attempt 5
+E1227 12:49:52.034198       1 leaderelection.go:779] "Error retrieving lease lock" err="Get \"https://10.50.1.10:6443/apis/coordination.k8s.io/v1/namespaces/kube-system/leases/kube-scheduler?timeout=5s\": dial tcp 10.50.1.10:6443: connect: connection refused" lock="kube-system/kube-scheduler"
+E1227 12:49:54.035294       1 leaderelection.go:779] "Error retrieving lease lock" err="Get \"https://10.50.1.10:6443/apis/coordination.k8s.io/v1/namespaces/kube-system/leases/kube-scheduler?timeout=5s\": dial tcp 10.50.1.10:6443: connect: connection refused" lock="kube-system/kube-scheduler"
+E1227 12:49:56.035150       1 leaderelection.go:779] "Error retrieving lease lock" err="Get \"https://10.50.1.10:6443/apis/coordination.k8s.io/v1/namespaces/kube-system/leases/kube-scheduler?timeout=5s\": dial tcp 10.50.1.10:6443: connect: connection refused" lock="kube-system/kube-scheduler"
+E1227 12:49:58.034515       1 leaderelection.go:779] "Error retrieving lease lock" err="Get \"https://10.50.1.10:6443/apis/coordination.k8s.io/v1/namespaces/kube-system/leases/kube-scheduler?timeout=5s\": dial tcp 10.50.1.10:6443: connect: connection refused" lock="kube-system/kube-scheduler"
+E1227 12:50:00.034349       1 leaderelection.go:779] "Error retrieving lease lock" err="Get \"https://10.50.1.10:6443/apis/coordination.k8s.io/v1/namespaces/kube-system/leases/kube-scheduler?timeout=5s\": dial tcp 10.50.1.10:6443: connect: connection refused" lock="kube-system/kube-scheduler"
+E1227 12:50:02.034680       1 leaderelection.go:779] "Error retrieving lease lock" err="context deadline exceeded" lock="kube-system/kube-scheduler"
+I1227 12:50:02.034713       1 leaderelection.go:407] "Failed to renew lease" lock="kube-system/kube-scheduler" err="context deadline exceeded"
+E1227 12:50:02.035102       1 leaderelection.go:633] "error retrieving resource lock" err="Get \"https://10.50.1.10:6443/apis/coordination.k8s.io/v1/namespaces/kube-system/leases/kube-scheduler?timeout=5s\": dial tcp 10.50.1.10:6443: connect: connection refused" lock="kube-system/kube-scheduler"
+I1227 12:50:02.035368       1 tlsconfig.go:258] "Shutting down DynamicServingCertificateController"
+I1227 12:50:02.035455       1 configmap_cafile_content.go:226] "Shutting down controller" name="client-ca::kube-system::extension-apiserver-authentication::requestheader-client-ca-file"
+I1227 12:50:02.035506       1 configmap_cafile_content.go:226] "Shutting down controller" name="client-ca::kube-system::extension-apiserver-authentication::client-ca-file"
+I1227 12:50:02.035525       1 requestheader_controller.go:194] Shutting down RequestHeaderAuthRequestController
+E1227 12:50:02.035508       1 event.go:374] "Unable to write event (may retry after sleeping)" err="Post \"https://10.50.1.10:6443/api/v1/namespaces/kube-system/events\": dial tcp 10.50.1.10:6443: connect: connection refused" event="&Event{ObjectMeta:{kube-scheduler.18f51d4384f63766  kube-system    0 0001-01-01 00:00:00 +0000 UTC <nil> <nil> map[] map[] [] [] []},InvolvedObject:ObjectReference{Kin
+I1227 12:50:02.035680       1 server.go:285] "[graceful-termination] secure server is exiting"
+E1227 12:50:02.035687       1 server.go:343] "Leaderelection lost"

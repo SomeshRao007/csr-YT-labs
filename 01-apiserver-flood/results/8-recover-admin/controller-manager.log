@@ -1,0 +1,6 @@
+I1227 15:42:36.372858       1 leaderelection.go:375] "Successfully acquired lease" lock="kube-system/kube-controller-manager"
+I1227 15:45:00.451696       1 daemon_controller.go:367] "Starting daemon sets controller"
+I1227 15:45:00.451616       1 garbagecollector.go:138] "Starting controller" controller="garbagecollector"
+I1227 15:45:30.458236       1 garbagecollector.go:161] "Garbage collector: not all resource monitors could be synced, proceeding anyways"
+I1227 15:45:30.458246       1 garbagecollector.go:166] "Proceeding to collect garbage"
+E1227 15:45:40.668124       1 garbagecollector.go:252] "Unhandled Error" err="timed out waiting for dependency graph builder sync during GC sync" logger="UnhandledError"

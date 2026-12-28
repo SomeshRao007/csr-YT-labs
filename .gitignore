@@ -15,3 +15,12 @@ kubeconfig*
 
 # Private anonymisation list, never published
 denylist.txt
+
+# Names the private state bucket
+backend.hcl
+
+# Local Claude notes and settings
+.claude/
+
+# Raw terminal recordings, private until checked
+recordings/
